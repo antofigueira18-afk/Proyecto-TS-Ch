@@ -1,42 +1,97 @@
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-fondo: #171923;
+  --color-superficie: #242838;
+  --color-primario: #8B7CF6;
+  --color-acento: #78A9F5;
+  --color-texto: #F0EFF5;
+  --color-texto-secundario: #A6A8B8;
+
+  --fuente-principal: Arial, sans-serif;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background-color: #282a36;
-  color: #f8f8f2;
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
 }
 
 .contenedor {
-  width: min(90%, 700px);
-  margin: 100px auto;
+  width: min(95%, 1500px);
+  margin: 60px auto;
   padding: 40px;
   text-align: center;
-  background-color: #44475a;
+  background-color: var(--color-superficie);
   border-radius: 12px;
 }
 
 h1 {
-  color: #bd93f9;
+  color: var(--color-primario);
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  color: var(--color-acento);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  color: var(--color-primario);
+  margin-bottom: 10px;
 }
 
 p {
   line-height: 1.6;
+  color: var(--color-texto-secundario);
+  margin-bottom: 1.5rem;
 }
 
 button {
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
-  background-color: #ff79c6;
-  color: #282a36;
+  background-color: var(--color-primario);
+  color: var(--color-texto);
   font-weight: bold;
+  margin-bottom: 1.5rem;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 button:hover {
-  background-color: #bd93f9;
+  background-color: var(--color-acento);
+}
+
+.listaJuegos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tarjetaJuego {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-texto-secundario);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.tarjetaJuego p {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .listaJuegos {
+    grid-template-columns: 1fr;
+  }
+
+  .contenedor {
+    padding: 20px;
+    margin: 40px auto;
+  }
 }
