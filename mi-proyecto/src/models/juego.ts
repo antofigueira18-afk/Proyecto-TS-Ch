@@ -3,5 +3,7 @@ export interface Juego {
   nombre: string;
   precio: number;
   genero: string;
-  descripcion?: string;
+  descripcion: string;
+  activo?: boolean;
+  portada: string
 }
